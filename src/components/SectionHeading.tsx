@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react';
 
 interface SectionHeadingProps {
   children: ReactNode;
@@ -7,13 +7,6 @@ interface SectionHeadingProps {
   spacingClassName?: string;
 }
 
-export default function SectionHeading({
-  children,
-  spacingClassName = "mb-5",
-}: SectionHeadingProps) {
-  return (
-    <h2 className={`m-0 font-heading text-[20px] font-bold tracking-[0.06em] ${spacingClassName}`}>
-      {children}
-    </h2>
-  );
+export default function SectionHeading({ children, spacingClassName = 'mb-5' }: SectionHeadingProps) {
+  return <h2 className={`m-0 font-heading text-[20px] font-bold tracking-[0.06em] ${spacingClassName}`}>{children}</h2>;
 }

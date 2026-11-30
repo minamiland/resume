@@ -1,19 +1,12 @@
-import { useState } from "react";
-import {
-  profile,
-  summaryTags,
-  careers,
-  projects,
-  education,
-  certifications,
-} from "../data/resumeData";
-import ResumeHeader from "./ResumeHeader";
-import TagPills from "./TagPills";
-import SectionHeading from "./SectionHeading";
-import CareerTimeline from "./CareerTimeline";
-import ProjectTimeline from "./ProjectTimeline";
-import DateListSection from "./DateListSection";
-import { PlatformBadge } from "./PlatformBadge";
+import { useState } from 'react';
+import { profile, summaryTags, careers, projects, education, certifications } from '../data/resumeData';
+import ResumeHeader from './ResumeHeader';
+import TagPills from './TagPills';
+import SectionHeading from './SectionHeading';
+import CareerTimeline from './CareerTimeline';
+import ProjectTimeline from './ProjectTimeline';
+import DateListSection from './DateListSection';
+import { PlatformBadge } from './PlatformBadge';
 
 interface ResumeDocumentProps {
   /** Mirrors the original DC component's `compactProjects` prop: keep only the first 10 projects. */
@@ -22,12 +15,9 @@ interface ResumeDocumentProps {
   showStack?: boolean;
 }
 
-export default function ResumeDocument({
-  compactProjects = false,
-  showStack = true,
-}: ResumeDocumentProps) {
+export default function ResumeDocument({ compactProjects = false, showStack = true }: ResumeDocumentProps) {
   const visibleProjects = compactProjects ? projects.slice(0, 10) : projects;
-  const [viewMode, setViewMode] = useState<"simple" | "detail">("detail");
+  const [viewMode, setViewMode] = useState<'simple' | 'detail'>('detail');
 
   return (
     <doc-page size="a4" margin="0.7in">
@@ -56,16 +46,16 @@ export default function ResumeDocument({
                 aria-label="프로젝트 보기 방식"
                 className="inline-flex overflow-hidden rounded-full border border-neutral-300 print:hidden"
               >
-                {(["simple", "detail"] as const).map((mode) => (
+                {(['simple', 'detail'] as const).map((mode) => (
                   <button
                     key={mode}
                     type="button"
                     aria-pressed={viewMode === mode}
-                    onClick={() => setViewMode(mode)}
+                    onClick={() => {
+                      setViewMode(mode);
+                    }}
                     className={`px-2.5 py-0.5 text-[11px] ${
-                      viewMode === mode
-                        ? "bg-text text-bg"
-                        : "bg-transparent text-neutral-600"
+                      viewMode === mode ? 'bg-text text-bg' : 'bg-transparent text-neutral-600'
                     }`}
                   >
                     {mode}
@@ -76,8 +66,8 @@ export default function ResumeDocument({
           </div>
           <ProjectTimeline
             projects={visibleProjects}
-            showStack={showStack && viewMode === "detail"}
-            showRole={viewMode === "detail"}
+            showStack={showStack && viewMode === 'detail'}
+            showRole={viewMode === 'detail'}
           />
         </section>
 

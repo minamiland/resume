@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
-import type { DateEntry } from "../data/resumeData";
-import SectionHeading from "./SectionHeading";
+import type { ReactNode } from 'react';
+import type { DateEntry } from '../data/resumeData';
+import SectionHeading from './SectionHeading';
 
 interface DateListSectionProps {
   title: ReactNode;

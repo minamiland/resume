@@ -27,8 +27,8 @@ export default function ProjectTimeline({ projects, showStack, showRole = true }
               ) : (
                 <span className="text-[#666]">{project.name}</span>
               )}
-              {project.platform?.map((p) => (
-                <PlatformBadge key={p} platform={p} />
+              {project.platform?.map((platform) => (
+                <PlatformBadge key={platform} platform={platform} />
               ))}
             </strong>
             <span className="text-[12px] text-neutral-600">{project.client}</span>
